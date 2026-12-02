@@ -21,13 +21,13 @@ jobs:
         run: |
           unzip -o "$(ls *.zip | head -n 1)" -d proj
 
-      - name: Grant execute permission for gradlew
-        run: chmod +x proj/gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
       - name: Build APK
-        run: |
-          cd proj
-          ./gradlew assembleDebug
+        run: gradle -p proj assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
